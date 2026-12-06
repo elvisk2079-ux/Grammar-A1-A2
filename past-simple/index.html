@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Past Simple · Interactive Homework</title><style>
+*{box-sizing:border-box}
+:root{--bg:#fff4dd;--ink:#403728;--card:#fffdf7;--line:#dfd0b8;--ok:#3abf5a;--bad:#e45c5c;--todo:#d7d0c6;--accent:#6c8cff}
+body{margin:0;background:linear-gradient(#fff7e8,#fff1cf);color:var(--ink);font:18px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:18px}
+header{text-align:center;padding:8px 0 10px}
+.hero{background:#fffdf7;border:3px solid #e8d8be;border-radius:28px;padding:18px;box-shadow:0 8px 0 #eadbc3}
+.hero img{width:100%;max-width:880px;border-radius:20px;display:block;margin:0 auto}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:10px 0 8px}
+.sub{font-size:1.06rem;margin:0 auto 12px;max-width:860px}
+.note{display:inline-block;background:#fff;border:2px dashed #d9c6a4;padding:8px 14px;border-radius:18px;font-weight:700}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:18px 0}
+.progress{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--todo);border:2px solid #bfb6a9;box-shadow:0 2px 0 #ffffffaa inset}
+.dot.done{background:var(--ok);border-color:#249341}
+.dot.bad{background:var(--bad);border-color:#b84242}
+#summary{font-weight:800;background:#fff;border:2px solid #ead7b6;padding:10px 15px;border-radius:18px}
+button,.chip{appearance:none;border:none;border-radius:18px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #00000022;transition:.15s transform,.15s box-shadow}
+button:hover,.chip:hover{transform:translateY(-1px)}
+button:active,.chip:active{transform:translateY(2px);box-shadow:0 2px 0 #00000022}
+.primary{background:#7bc7ff}.secondary{background:#ffe082}.danger{background:#ffb3b3}
+section.task{background:#fffdf7;border:3px solid #e8d8be;border-radius:26px;padding:18px;margin:18px 0;box-shadow:0 8px 0 #eadbc3}
+section.task h2{font-size:1.45rem;margin:0 0 6px;display:flex;gap:8px;align-items:center}
+section.task .small{margin:0 0 14px;color:#6f624f}
+.grid{display:grid;gap:12px}
+.row{background:#fff;border:2px solid #efdfc8;border-radius:18px;padding:12px 14px}
+.prompt{font-weight:600;margin-bottom:8px}
+.answerline{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text]{font:inherit;padding:10px 12px;border-radius:14px;border:2px solid #ccbfa6;background:#fff;min-width:180px;max-width:100%}
+input[type=text].ok{border-color:var(--ok);background:#f0fff2}
+input[type=text].bad{border-color:var(--bad);background:#fff1f1}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.choice{background:#f7f6ff;border:2px solid #c9c7ff}
+.choice.selected{background:#dfe4ff;border-color:#8894ff}
+.choice.ok{background:#e8ffec;border-color:#59c46f}
+.choice.bad{background:#ffeaea;border-color:#ea7f7f}
+.feedback{font-weight:800;margin-top:10px;min-height:1.4em}
+.feedback.ok{color:#238742}.feedback.bad{color:#b23d3d}
+footer{text-align:center;color:#6f624f;padding:25px 10px 45px}
+.badge{display:inline-block;padding:5px 11px;border-radius:999px;background:#f2e6ff;border:2px solid #d7bcff;font-weight:800;margin:0 6px 6px 0}
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:12px}
+.hero-card{background:#fff;border:2px solid #ead7b6;border-radius:22px;padding:14px}
+.hero-card h3{margin:0 0 8px;font-size:1.05rem}
+.hero-card ul{margin:0;padding-left:18px}
+.dot{cursor:pointer}.choice{min-height:44px}.task:nth-child(5n+1){border-color:#90c97b}.task:nth-child(5n+2){border-color:#81c6e5}.task:nth-child(5n+3){border-color:#e9b46b}.task:nth-child(5n+4){border-color:#c3a0dc}.task:nth-child(5n){border-color:#e9a1aa}.row:has(input.bad){background:#fff5f5}input[type=text]{width:min(100%,420px)}</style></head><body><main><header><div class="hero"><h1>Past Simple</h1><p class="sub">Practice at home · 🏖️</p><div><span class="badge">A1–A2</span> <span class="badge">homework</span> <span class="badge">Grades 2–4</span></div><p class="note">Серый — ещё не проверено. Красный — есть ошибки. Зелёный — всё верно.</p><div class="hero-grid"><div class="hero-card"><h3>Positive</h3><strong>verb-ed / V2</strong></div><div class="hero-card"><h3>Negative</h3><strong>didn't + V1</strong></div><div class="hero-card"><h3>Question</h3><strong>Did + subject + V1?</strong></div></div></div></header><div class="toolbar"><div class="progress" id="dots"></div><div id="summary"></div><button class="danger" onclick="resetAll()">Reset all</button></div><div id="tasks"></div><footer>Interactive homework • Past Simple • buttons + typing practice</footer></main><script>const LESSON={"tasks":[{"icon":"🌟","title":"Add -ed","instructions":"Напиши форму прошедшего времени.","items":[{"type":"text","prompt":"visit → ___","answer":"visited"},{"type":"text","prompt":"clean → ___","answer":"cleaned"},{"type":"text","prompt":"close → ___","answer":"closed"},{"type":"text","prompt":"carry → ___","answer":"carried"},{"type":"text","prompt":"plan → ___","answer":"planned"},{"type":"text","prompt":"open → ___","answer":"opened"}]},{"icon":"🎯","title":"Special verbs","instructions":"Выбери вторую форму.","items":[{"type":"choice","prompt":"buy → ___","answer":"bought","options":["bought","buy","buyed","buying"]},{"type":"choice","prompt":"find → ___","answer":"found","options":["find","finded","finding","found"]},{"type":"choice","prompt":"take → ___","answer":"took","options":["take","taked","taking","took"]},{"type":"choice","prompt":"drink → ___","answer":"drank","options":["drank","drink","drinked","drinking"]},{"type":"choice","prompt":"get → ___","answer":"got","options":["get","getted","getting","got"]}]},{"icon":"✏️","title":"At the beach","instructions":"Раскрой скобки.","items":[{"type":"text","prompt":"We ___ (travel) by bus last Saturday.","answer":["travelled","traveled"]},{"type":"text","prompt":"I ___ (find) a shell.","answer":"found"},{"type":"text","prompt":"My sister ___ (collect) stones.","answer":"collected"},{"type":"text","prompt":"Dad ___ (take) a photo.","answer":"took"}]},{"icon":"🧩","title":"Make it negative","instructions":"Впиши отрицательную форму.","items":[{"type":"text","prompt":"I ___ (not buy) a hat.","answer":["didn't buy","did not buy"]},{"type":"text","prompt":"We ___ (not stay) at home.","answer":["didn't stay","did not stay"]},{"type":"text","prompt":"Mia ___ (not forget) her bag.","answer":["didn't forget","did not forget"]},{"type":"text","prompt":"Dad ___ (not drink) coffee.","answer":["didn't drink","did not drink"]}]},{"icon":"🎈","title":"After didn't","instructions":"Выбери правильную форму.","items":[{"type":"choice","prompt":"We didn't ___ the bus.","answer":"miss","options":["miss","missed","misses","missing"]},{"type":"choice","prompt":"She didn't ___ her shoes.","answer":"lose","options":["lose","loses","losing","lost"]},{"type":"choice","prompt":"He didn't ___ a photo.","answer":"take","options":["take","takes","taking","took"]},{"type":"choice","prompt":"I didn't ___ my room.","answer":"clean","options":["clean","cleaned","cleaning","cleans"]}]},{"icon":"❓","title":"Ask about yesterday","instructions":"Впиши нужное слово.","items":[{"type":"text","prompt":"___ you visit the beach yesterday?","answer":"Did"},{"type":"text","prompt":"Did she ___ (buy) a shell?","answer":"buy"},{"type":"text","prompt":"Did they ___ (find) a crab?","answer":"find"},{"type":"text","prompt":"___ Dad open the bag?","answer":"Did"}]},{"icon":"🚂","title":"Word train","instructions":"Составь вопрос.","items":[{"type":"text","prompt":"you / Did / shells / collect / ?","answer":"Did you collect shells?"},{"type":"text","prompt":"buy / What / she / did / ?","answer":"What did she buy?"},{"type":"text","prompt":"Dad / a photo / Did / take / ?","answer":"Did Dad take a photo?"}]},{"icon":"💬","title":"Short answers","instructions":"Допиши ответ.","items":[{"type":"text","prompt":"Did Mum pack lunch? ✓ Yes, ___.","answer":"she did"},{"type":"text","prompt":"Did you lose your hat? ✗ No, ___.","answer":["I didn't","I did not"]},{"type":"text","prompt":"Did the children find shells? ✓ Yes, ___.","answer":"they did"},{"type":"text","prompt":"Did Dad buy a ball? ✗ No, ___.","answer":["he didn't","he did not"]}]},{"icon":"🔎","title":"Yesterday or every day?","instructions":"Выбери правильную форму.","items":[{"type":"choice","prompt":"We ___ our aunt last Sunday.","answer":"visited","options":["visit","visited","visiting","visits"]},{"type":"choice","prompt":"Mia usually ___ water at lunch.","answer":"drinks","options":["drank","drink","drinking","drinks"]},{"type":"choice","prompt":"I ___ a new bag two days ago.","answer":"bought","options":["bought","buy","buying","buys"]},{"type":"choice","prompt":"Dad ___ his car every week.","answer":"cleans","options":["clean","cleaned","cleaning","cleans"]}]},{"icon":"🏖️","title":"A trip to the sea","instructions":"Раскрой скобки в истории.","items":[{"type":"text","prompt":"Last Sunday we ___ (visit) the beach.","answer":"visited"},{"type":"text","prompt":"Mum ___ (pack) sandwiches.","answer":"packed"},{"type":"text","prompt":"I ___ (find) a big shell.","answer":"found"},{"type":"text","prompt":"My brother ___ (build) a sandcastle.","answer":"built"},{"type":"text","prompt":"We ___ (not stay) until dark.","answer":["didn't stay","did not stay"]},{"type":"text","prompt":"We ___ (take) the bus home.","answer":"took"}]}]};
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const state={};
+function normalize(s){return (s||'').toString().trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ')}
+function makeChoiceHTML(name, opts){
+  return `<div class="choices">${opts.map(o=>`<button type="button" class="choice chip" data-name="${name}" data-value="${o}">${o}</button>`).join('')}</div>`
+}
+function makeTextRow(item,idx){
+  return `<div class="row"><div class="prompt">${item.prompt}</div><div class="answerline"><input type="text" data-idx="${idx}" placeholder="…" autocomplete="off" spellcheck="false"></div></div>`
+}
+function makeChoiceRow(item,idx){
+  return `<div class="row"><div class="prompt">${item.prompt}</div>${makeChoiceHTML('q'+idx,item.options)}</div>`
+}
+function renderTask(t, idx){
+  let rows='';
+  t.items.forEach((it,j)=>{rows += (it.type==='choice'?makeChoiceRow(it,j):makeTextRow(it,j));});
+  return `<section class="task" id="task-${idx}">
+    <h2>${t.icon} ${idx+1}. ${t.title}</h2>
+    <p class="small">${t.instructions}</p>
+    <div class="grid">${rows}</div>
+    <div class="toolbar"><button class="primary" onclick="checkTask(${idx})">Check</button><button class="secondary" onclick="retryTask(${idx})">Try again</button></div>
+    <div class="feedback" id="fb-${idx}"></div>
+  </section>`
+}
+function renderAll(){
+  $('#tasks').innerHTML = LESSON.tasks.map(renderTask).join('');
+  $('#dots').innerHTML = LESSON.tasks.map((_,i)=>`<div class="dot" id="dot-${i}"></div>`).join('');
+  $$('.choice').forEach(btn=>btn.onclick=()=>{
+    const row=btn.closest('.row'); row.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected','ok','bad')); row.querySelector('.choices').style.outline=''; btn.classList.add('selected');
+  });
+  updateSummary();
+}
+function checkTask(taskIdx){
+  const t=LESSON.tasks[taskIdx];
+  const box=$('#task-'+taskIdx); let right=0; let total=t.items.length;
+  t.items.forEach((it,j)=>{
+    const row=box.querySelectorAll('.row')[j];
+    if(it.type==='choice'){
+      const picked=row.querySelector('.choice.selected');
+      row.querySelectorAll('.choice').forEach(x=>x.classList.remove('ok','bad'));
+      if(picked && normalize(picked.dataset.value)===normalize(it.answer)) {picked.classList.add('ok'); right++;}
+      else {if(picked) picked.classList.add('bad'); if(!picked) row.querySelector('.choices').style.outline='2px solid #e45c5c';}
+    } else {
+      const inp=row.querySelector('input'); inp.classList.remove('ok','bad');
+      const val=normalize(inp.value);
+      const ok=(Array.isArray(it.answer)?it.answer: [it.answer]).some(a=>normalize(a)===val);
+      if(ok){inp.classList.add('ok'); right++;} else inp.classList.add('bad');
+    }
+  });
+  const done = right===total;
+  state[taskIdx]={right,total,done};
+  const fb=$('#fb-'+taskIdx);
+  fb.className='feedback '+(done?'ok':'bad');
+  fb.textContent = done ? `Great! ${right}/${total} is correct.` : `You have ${right}/${total}. Fix the red answers and try again.`;
+  $('#dot-'+taskIdx).className='dot '+(done?'done':'bad');
+  updateSummary();
+}
+function retryTask(taskIdx){
+  const box=$('#task-'+taskIdx);
+  box.querySelectorAll('input').forEach(i=>{i.value=''; i.classList.remove('ok','bad')});
+  box.querySelectorAll('.choice').forEach(c=>c.classList.remove('selected','ok','bad'));
+  $('#fb-'+taskIdx).textContent=''; $('#fb-'+taskIdx).className='feedback';
+  delete state[taskIdx];
+  $('#dot-'+taskIdx).className='dot';
+  updateSummary();
+}
+function resetAll(){ LESSON.tasks.forEach((_,i)=>retryTask(i)); window.scrollTo({top:0,behavior:'smooth'}); }
+function updateSummary(){
+  const total=LESSON.tasks.length; const checked=Object.keys(state).length; const done=Object.values(state).filter(x=>x.done).length;
+  $('#summary').textContent=`Completed: ${done}/${total} · Checked: ${checked}/${total}`;
+}
+renderAll();document.querySelectorAll('.dot').forEach((d,i)=>d.onclick=()=>document.getElementById('task-'+i).scrollIntoView({behavior:'smooth'}));</script></body></html>
